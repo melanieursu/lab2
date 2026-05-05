@@ -1,0 +1,43 @@
+package ru.itmo.TolstovaUrsu.validation;
+
+public class ReportValidator {
+
+    private static final int MAX_NAME_LENGTH = 128;
+    private static final int MAX_UNIT_LENGTH = 16;
+
+    /** Проверяет название отчёта. Бросает ValidationException если невалидно. */
+    public void validateName(String name) throws ValidationException {
+        if (name == null || name.isBlank()) {
+            throw new ValidationException("Ошибка: название отчёта не может быть пустым");
+        }
+        if (name.length() > MAX_NAME_LENGTH) {
+            throw new ValidationException(
+                    "Ошибка: название слишком длинное (макс. " + MAX_NAME_LENGTH + ")");
+        }
+    }
+
+    /** Проверяет единицы измерения. Бросает ValidationException если невалидно. */
+    public void validateUnit(String unit) throws ValidationException {
+        if (unit == null || unit.isBlank()) {
+            throw new ValidationException("Ошибка: единицы измерения не могут быть пустыми");
+        }
+        if (unit.length() > MAX_UNIT_LENGTH) {
+            throw new ValidationException(
+                    "Ошибка: единицы слишком длинные (макс. " + MAX_UNIT_LENGTH + ")");
+        }
+    }
+
+    /** Проверяет что строка является числом и возвращает его значение. */
+    public double parseValue(String raw) throws ValidationException {
+        try {
+            double val = Double.parseDouble(raw);
+            if (Double.isNaN(val) || Double.isInfinite(val)) {
+                throw new ValidationException("Ошибка: значение должно быть обычным числом");
+            }
+            return val;
+        } catch (NumberFormatException e) {
+            throw new ValidationException(
+                    "Ошибка: значение должно быть числом, получено: '" + raw + "'");
+        }
+    }
+}
