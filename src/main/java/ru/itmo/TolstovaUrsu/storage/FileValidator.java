@@ -6,11 +6,7 @@ import ru.itmo.TolstovaUrsu.storage.XmlFileStorage.LoadResult;
 
 import java.util.*;
 
-/**
- * Проверяет целостность данных, загружённых из XML-файла.
- * При ошибке бросает FileValidationException со списком всех нарушений.
- * Данные в памяти меняются ТОЛЬКО после успешной валидации.
- */
+
 public class FileValidator {
 
     public static class FileValidationException extends Exception {
@@ -25,7 +21,6 @@ public class FileValidator {
         Set<Long> reportIds = new HashSet<>();
         Set<Long> lineIds   = new HashSet<>();
 
-        // ── Проверка отчётов ──
         for (Report r : result.reports) {
             if (reportIds.contains(r.getId()))
                 errors.add("Дублирующийся id отчёта: " + r.getId());
@@ -43,7 +38,6 @@ public class FileValidator {
                 errors.add("Отчёт id=" + r.getId() + ": поле ownerUsername пустое");
         }
 
-        // ── Проверка строк ──
         for (ReportLine l : result.lines) {
             if (lineIds.contains(l.getId()))
                 errors.add("Дублирующийся id строки: " + l.getId());

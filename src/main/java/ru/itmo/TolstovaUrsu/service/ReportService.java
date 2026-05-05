@@ -149,10 +149,6 @@ public class ReportService {
         return reportLines.stream().filter(l -> l.getReportId() == reportId).count();
     }
 
-    /**
-     * Удаляет отчёт и все его строки по id.
-     * Работает для любого статуса (DRAFT, FINAL, SIGNED).
-     */
     public void deleteReport(long reportId) throws ValidationException {
         Report report = requireReport(reportId);
         reportLines.removeIf(l -> l.getReportId() == reportId);
@@ -163,20 +159,14 @@ public class ReportService {
         return validator;
     }
 
-    /** Получить все отчёты (для сохранения в файл). */
     public List<Report> getAllReports() {
         return new ArrayList<>(reports);
     }
 
-    /** Получить все строки (для сохранения в файл). */
     public List<ReportLine> getAllLines() {
         return new ArrayList<>(reportLines);
     }
 
-    /**
-     * Полностью заменить содержимое коллекции (используется при загрузке из файла).
-     * Счётчики id выставляются по максимальному значению из загруженных данных.
-     */
     public void replaceAll(List<Report> newReports, List<ReportLine> newLines) {
         reports.clear();
         reportLines.clear();

@@ -11,22 +11,8 @@ import java.io.File;
 import java.time.Instant;
 import java.util.*;
 
-/**
- * Сохраняет и загружает отчёты и строки отчётов в XML-файл.
- *
- * Формат файла:
- * <lab-data>
- *   <reports>
- *     <report>...</report>
- *   </reports>
- *   <reportLines>
- *     <reportLine>...</reportLine>
- *   </reportLines>
- * </lab-data>
- */
 public class XmlFileStorage {
 
-    // ─────────────── SAVE ───────────────
 
     public void save(File file,
                      List<Report> reports,
@@ -39,14 +25,12 @@ public class XmlFileStorage {
         Element root = doc.createElement("lab-data");
         doc.appendChild(root);
 
-        // <reports>
         Element reportsEl = doc.createElement("reports");
         for (Report r : reports) {
             reportsEl.appendChild(reportToXml(doc, r));
         }
         root.appendChild(reportsEl);
 
-        // <reportLines>
         Element linesEl = doc.createElement("reportLines");
         for (ReportLine l : lines) {
             linesEl.appendChild(lineToXml(doc, l));
@@ -92,7 +76,6 @@ public class XmlFileStorage {
         parent.appendChild(el);
     }
 
-    // ─────────────── LOAD ───────────────
 
     public LoadResult load(File file) throws Exception {
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
@@ -104,7 +87,6 @@ public class XmlFileStorage {
         List<Report>     reports = new ArrayList<>();
         List<ReportLine> lines   = new ArrayList<>();
 
-        // parse <report> nodes
         NodeList reportNodes = doc.getElementsByTagName("report");
         for (int i = 0; i < reportNodes.getLength(); i++) {
             Element el = (Element) reportNodes.item(i);
@@ -127,7 +109,6 @@ public class XmlFileStorage {
             reports.add(r);
         }
 
-        // parse <reportLine> nodes
         NodeList lineNodes = doc.getElementsByTagName("reportLine");
         for (int i = 0; i < lineNodes.getLength(); i++) {
             Element el = (Element) lineNodes.item(i);
@@ -159,7 +140,7 @@ public class XmlFileStorage {
         return Long.parseLong(getText(el, tag));
     }
 
-    // ─────────────── Result container ───────────────
+    // резалт
 
     public static class LoadResult {
         public final List<Report>     reports;

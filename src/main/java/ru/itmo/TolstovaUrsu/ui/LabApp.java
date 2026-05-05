@@ -4,10 +4,6 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-/**
- * Точка входа в JavaFX-приложение.
- * Запускается из Main через Application.launch().
- */
 public class LabApp extends Application {
 
     @Override

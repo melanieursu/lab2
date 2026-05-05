@@ -6,9 +6,6 @@ import javafx.scene.layout.GridPane;
 import ru.itmo.TolstovaUrsu.domain.MeasurementParam;
 import ru.itmo.TolstovaUrsu.domain.ReportLine;
 
-/**
- * Диалог добавления / редактирования строки отчёта.
- */
 public class ReportLineDialog extends Dialog<ReportLineDialog.LineFormData> {
 
     public record LineFormData(String param, String value, String unit) {}

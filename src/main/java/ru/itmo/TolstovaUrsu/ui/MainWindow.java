@@ -21,12 +21,6 @@ import ru.itmo.TolstovaUrsu.validation.ValidationException;
 import java.io.File;
 import java.util.List;
 
-/**
- * Главное окно — паттерн Master-Detail.
- *
- * Левая панель (master): таблица отчётов.
- * Правая панель (detail): карточка выбранного отчёта + таблица его строк.
- */
 public class MainWindow {
 
     private final ReportService service = ServiceLocator.getService();
@@ -49,7 +43,7 @@ public class MainWindow {
 
     public Scene buildScene() {
 
-        // ═══ TOOLBAR ═══
+        // тулбар
         Button btnCreate  = new Button("➕ Новый отчёт");
         Button btnDelete  = new Button("🗑 Удалить");
         Button btnRefresh = new Button("🔄 Обновить");
@@ -60,7 +54,7 @@ public class MainWindow {
                 btnRefresh, new Separator(),
                 btnSave, btnLoad);
 
-        // ═══ MASTER (left) ═══
+        // мастер лефт
         reportTable = buildReportTable();
         reportTable.setItems(reportData);
         reportTable.setPlaceholder(new Label("Нет отчётов. Нажмите «Новый отчёт»."));
@@ -68,15 +62,15 @@ public class MainWindow {
         masterBox.setPadding(new Insets(8));
         VBox.setVgrow(reportTable, Priority.ALWAYS);
 
-        // ═══ DETAIL (right) ═══
+        // детэил райт
         VBox detailBox = buildDetailPanel();
 
-        // ═══ SPLIT ═══
+        // сплит
         SplitPane split = new SplitPane(masterBox, detailBox);
         split.setOrientation(Orientation.HORIZONTAL);
         split.setDividerPositions(0.38);
 
-        // ═══ STATUS BAR ═══
+        // статус
         Label statusBar = new Label("Готово");
 
         BorderPane root = new BorderPane();
@@ -85,12 +79,9 @@ public class MainWindow {
         root.setBottom(statusBar);
         BorderPane.setMargin(statusBar, new Insets(4, 8, 4, 8));
 
-        // ═══ EVENTS ═══
-
         reportTable.getSelectionModel().selectedItemProperty().addListener(
                 (obs, old, sel) -> refreshDetail(sel));
 
-        // Создать отчёт
         btnCreate.setOnAction(e -> {
             ReportDialog dlg = new ReportDialog(null);
             dlg.showAndWait().ifPresent(data -> {
@@ -104,7 +95,6 @@ public class MainWindow {
             });
         });
 
-        // Удалить отчёт
         btnDelete.setOnAction(e -> {
             Report sel = selectedReport();
             if (sel == null) { showError("Выберите отчёт для удаления"); return; }
@@ -171,7 +161,6 @@ public class MainWindow {
             }
         });
 
-        // Добавить строку
         btnAddLine.setOnAction(e -> {
             Report sel = selectedReport();
             if (sel == null) return;
@@ -191,7 +180,6 @@ public class MainWindow {
             });
         });
 
-        // Редактировать строку
         btnEditLine.setOnAction(e -> {
             ReportLine sel = lineTable.getSelectionModel().getSelectedItem();
             if (sel == null) { showError("Выберите строку для редактирования"); return; }
@@ -209,7 +197,6 @@ public class MainWindow {
             });
         });
 
-        // Удалить строку
         btnDelLine.setOnAction(e -> {
             ReportLine sel = lineTable.getSelectionModel().getSelectedItem();
             if (sel == null) { showError("Выберите строку для удаления"); return; }
@@ -222,7 +209,6 @@ public class MainWindow {
             }
         });
 
-        // Finalize
         btnFinalize.setOnAction(e -> {
             Report sel = selectedReport();
             if (sel == null) return;
@@ -236,7 +222,6 @@ public class MainWindow {
             }
         });
 
-        // Sign
         btnSign.setOnAction(e -> {
             Report sel = selectedReport();
             if (sel == null) return;
@@ -255,7 +240,7 @@ public class MainWindow {
         return new Scene(root, 1050, 640);
     }
 
-    // ─── master table ────────────────────────────────────────────────────
+    // мастер тэибл
 
     @SuppressWarnings("unchecked")
     private TableView<Report> buildReportTable() {
@@ -275,7 +260,6 @@ public class MainWindow {
 
         colId.setMaxWidth(45); colId.setMinWidth(35);
 
-        // цветовая индикация статуса
         tv.setRowFactory(t -> new TableRow<>() {
             @Override
             protected void updateItem(Report r, boolean empty) {
@@ -295,8 +279,6 @@ public class MainWindow {
         tv.getColumns().addAll(colId, colName, colStatus, colOwner);
         return tv;
     }
-
-    // ─── detail panel ────────────────────────────────────────────────────
 
     private VBox buildDetailPanel() {
         lblName   = new Label("—");
@@ -364,9 +346,6 @@ public class MainWindow {
         tv.getColumns().addAll(colId, colParam, colVal, colUnit);
         return tv;
     }
-
-    // ─── refresh helpers ─────────────────────────────────────────────────
-
     private void refreshMaster() {
         Report sel = selectedReport();
         reportData.setAll(service.getAllReports());
@@ -409,7 +388,6 @@ public class MainWindow {
         btnSign.setDisable(true);
     }
 
-    // ─── utility ─────────────────────────────────────────────────────────
 
     private Report selectedReport() {
         return reportTable.getSelectionModel().getSelectedItem();

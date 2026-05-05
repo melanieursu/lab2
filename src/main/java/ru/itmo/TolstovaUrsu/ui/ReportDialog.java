@@ -5,9 +5,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import ru.itmo.TolstovaUrsu.domain.Report;
 
-/**
- * Диалог создания / редактирования отчёта.
- */
+
 public class ReportDialog extends Dialog<ReportDialog.ReportFormData> {
 
     public record ReportFormData(String name, long sampleId) {}

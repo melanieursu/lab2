@@ -5,12 +5,6 @@ import ru.itmo.TolstovaUrsu.storage.XmlFileStorage.LoadResult;
 
 import java.io.File;
 
-/**
- * Координирует сохранение и загрузку всех данных.
- *
- * Гарантирует атомарность загрузки:
- * данные в памяти заменяются ТОЛЬКО если файл прошёл валидацию.
- */
 public class AppStorage {
 
     private final ReportService  service;
@@ -21,16 +15,11 @@ public class AppStorage {
         this.service = service;
     }
 
-    /** Сохранить все данные в XML-файл. */
     public void save(String path) throws Exception {
         File file = new File(path);
         xmlStorage.save(file, service.getAllReports(), service.getAllLines());
     }
 
-    /**
-     * Загрузить данные из XML-файла.
-     * При любой ошибке данные в памяти НЕ меняются.
-     */
     public void load(String path) throws Exception {
         File file = new File(path);
 
@@ -41,7 +30,7 @@ public class AppStorage {
             throw new IllegalArgumentException(
                     "Ошибка загрузки: файл недоступен для чтения — " + path);
 
-        // 1. Разобрать XML (ошибка = битый файл)
+        // разбор XML (ошибка = битый файл)
         LoadResult result;
         try {
             result = xmlStorage.load(file);
@@ -50,10 +39,10 @@ public class AppStorage {
                     "Ошибка загрузки: не удалось разобрать XML — " + e.getMessage());
         }
 
-        // 2. Проверить целостность (до изменения данных в памяти)
-        validator.validate(result);   // бросает FileValidationException при ошибке
+        // проверяет целостность (до изменения данных в памяти)
+        validator.validate(result);   // бросает экспешн при ошибке
 
-        // 3. Только теперь заменяем данные в памяти
+        // только теперь заменяем данные в памяти
         service.replaceAll(result.reports, result.lines);
     }
 }

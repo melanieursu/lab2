@@ -10,7 +10,7 @@ public abstract class BaseCommand implements Command {
         this.ctx = ctx;
     }
 
-    // ── ввод ────────────────────────────────────────────────────────────
+    // ввод
     protected String prompt(String question) {
         System.out.print(question + ": ");
         return ctx.getScanner().nextLine().trim();
