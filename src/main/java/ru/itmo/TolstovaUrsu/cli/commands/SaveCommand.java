@@ -2,7 +2,6 @@ package ru.itmo.TolstovaUrsu.cli.commands;
 
 import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
-/** Сохраняет все отчёты и строки в XML-файл. */
 public class SaveCommand extends BaseCommand {
 
     public SaveCommand(CommandContext ctx) {

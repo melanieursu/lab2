@@ -4,7 +4,6 @@ import ru.itmo.TolstovaUrsu.domain.MeasurementParam;
 import ru.itmo.TolstovaUrsu.domain.ReportLine;
 import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
-/** Добавляет строку (параметр + значение + единицы) в отчёт. */
 public class RepAddLineCommand extends BaseCommand {
 
     public RepAddLineCommand(CommandContext ctx) {

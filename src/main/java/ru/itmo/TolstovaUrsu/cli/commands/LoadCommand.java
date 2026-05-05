@@ -2,10 +2,6 @@ package ru.itmo.TolstovaUrsu.cli.commands;
 
 import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
-/**
- * Загружает данные из XML-файла.
- * При ошибке данные в памяти не меняются (гарантируется AppStorage).
- */
 public class LoadCommand extends BaseCommand {
 
     public LoadCommand(CommandContext ctx) {

@@ -7,12 +7,6 @@ import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
 import java.util.*;
 
-/**
- * Читает строки из консоли и передаёт управление нужной команде.
- *
- * Вся логика команд — в пакете cli/commands.
- * Здесь только: регистрация команд, разбор строки ввода, диспетчеризация.
- */
 public class CommandInterpreter {
 
     private final Map<String, Command> commands = new LinkedHashMap<>();
@@ -23,7 +17,6 @@ public class CommandInterpreter {
         registerCommands(new CommandContext(service, storage, scanner));
     }
 
-    /** Регистрирует все доступные команды. */
     private void registerCommands(CommandContext ctx) {
         register(new RepCreateSampleCommand(ctx));
         register(new RepAddLineCommand(ctx));
@@ -42,8 +35,6 @@ public class CommandInterpreter {
     private void register(Command command) {
         commands.put(command.name(), command);
     }
-
-    /** Основной цикл: читаем команды до "exit". */
     public void run() {
         System.out.println("Система отчётов по анализам (ЛР2, предметная область 6)");
         System.out.println("Введите 'help' для списка команд, 'exit' для выхода.");
@@ -94,10 +85,6 @@ public class CommandInterpreter {
         System.out.println("  exit");
     }
 
-    /**
-     * Разбивает строку на токены с учётом кавычек.
-     * "Water report #1" считается одним токеном.
-     */
     private String[] tokenize(String line) {
         List<String> tokens  = new ArrayList<>();
         StringBuilder current = new StringBuilder();

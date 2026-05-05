@@ -3,7 +3,6 @@ package ru.itmo.TolstovaUrsu.cli.commands;
 import ru.itmo.TolstovaUrsu.domain.Report;
 import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
-/** Создаёт новый отчёт, привязанный к образцу (интерактивно). */
 public class RepCreateSampleCommand extends BaseCommand {
 
     public RepCreateSampleCommand(CommandContext ctx) {

@@ -5,10 +5,6 @@ import ru.itmo.TolstovaUrsu.storage.AppStorage;
 
 import java.util.Scanner;
 
-/**
- * Контейнер зависимостей, который каждая команда получает через конструктор.
- * Позволяет не дублировать поля в каждом классе команды.
- */
 public final class CommandContext {
 
     private final ReportService service;

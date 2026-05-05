@@ -2,7 +2,6 @@ package ru.itmo.TolstovaUrsu.cli.commands;
 
 import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
-/** Подписывает отчёт (переводит FINAL → SIGNED). */
 public class RepSignCommand extends BaseCommand {
 
     private static final String DEFAULT_SIGNER = "ursu";

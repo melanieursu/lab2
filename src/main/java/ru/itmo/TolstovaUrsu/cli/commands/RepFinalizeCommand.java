@@ -2,7 +2,6 @@ package ru.itmo.TolstovaUrsu.cli.commands;
 
 import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
-/** Переводит отчёт из DRAFT в FINAL — строки больше нельзя менять. */
 public class RepFinalizeCommand extends BaseCommand {
 
     public RepFinalizeCommand(CommandContext ctx) {

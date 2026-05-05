@@ -2,7 +2,6 @@ package ru.itmo.TolstovaUrsu.cli.commands;
 
 import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
-/** Удаляет строку из отчёта (только пока отчёт в статусе DRAFT). */
 public class RepDelLineCommand extends BaseCommand {
 
     public RepDelLineCommand(CommandContext ctx) {

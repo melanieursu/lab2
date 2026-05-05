@@ -6,7 +6,6 @@ import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
 import java.util.List;
 
-/** Выводит список отчётов с необязательным фильтром по статусу. */
 public class RepListCommand extends BaseCommand {
 
     public RepListCommand(CommandContext ctx) {

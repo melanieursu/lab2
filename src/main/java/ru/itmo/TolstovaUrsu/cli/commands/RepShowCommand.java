@@ -3,7 +3,6 @@ package ru.itmo.TolstovaUrsu.cli.commands;
 import ru.itmo.TolstovaUrsu.domain.Report;
 import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
-/** Показывает карточку отчёта с количеством строк. */
 public class RepShowCommand extends BaseCommand {
 
     public RepShowCommand(CommandContext ctx) {

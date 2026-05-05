@@ -2,7 +2,6 @@ package ru.itmo.TolstovaUrsu.cli.commands;
 
 import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
-/** Обновляет поля строки отчёта: param, value или unit. */
 public class RepUpdateLineCommand extends BaseCommand {
 
     public RepUpdateLineCommand(CommandContext ctx) {

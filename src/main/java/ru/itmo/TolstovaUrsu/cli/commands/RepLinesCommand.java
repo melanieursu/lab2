@@ -5,7 +5,6 @@ import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
 import java.util.List;
 
-/** Показывает все строки конкретного отчёта. */
 public class RepLinesCommand extends BaseCommand {
 
     public RepLinesCommand(CommandContext ctx) {

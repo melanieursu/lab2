@@ -6,7 +6,6 @@ import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
 import java.util.List;
 
-/** Текстовый экспорт отчёта — для печати или вставки в документ. */
 public class RepExportCommand extends BaseCommand {
 
     public RepExportCommand(CommandContext ctx) {
