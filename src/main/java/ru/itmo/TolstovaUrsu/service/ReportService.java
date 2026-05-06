@@ -4,6 +4,7 @@ import ru.itmo.TolstovaUrsu.domain.MeasurementParam;
 import ru.itmo.TolstovaUrsu.domain.Report;
 import ru.itmo.TolstovaUrsu.domain.ReportLine;
 import ru.itmo.TolstovaUrsu.domain.ReportStatus;
+import ru.itmo.TolstovaUrsu.storage.AppStorage;
 import ru.itmo.TolstovaUrsu.validation.ReportValidator;
 import ru.itmo.TolstovaUrsu.validation.ValidationException;
 
@@ -21,6 +22,7 @@ public class ReportService {
 
     private long nextReportId = 1;
     private long nextLineId = 1;
+    private AppStorage appStorage;
 
     public Report createReportBySample(String name, long sampleId) throws ValidationException {
         validator.validateName(name);
@@ -157,6 +159,14 @@ public class ReportService {
 
     public ReportValidator getValidator() {
         return validator;
+    }
+
+    public void saveToFile(String path) throws Exception {
+        appStorage.save(path);
+    }
+
+    public void loadFromFile(String path) throws Exception {
+        appStorage.load(path);
     }
 
     public List<Report> getAllReports() {
