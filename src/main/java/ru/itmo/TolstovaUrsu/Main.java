@@ -23,7 +23,7 @@ public class Main {
         ReportService service = new ReportService();
         AppStorage    storage = new AppStorage(service);
 
-        // регистрируем для JavaFX UI
+        // регистрируем для javafx ui
         ServiceLocator.init(service, storage);
 
         // автозагрузка при старте
