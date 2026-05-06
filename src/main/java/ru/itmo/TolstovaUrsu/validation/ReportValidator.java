@@ -1,9 +1,15 @@
 package ru.itmo.TolstovaUrsu.validation;
 
+import java.util.Set; 
+
 public class ReportValidator {
 
     private static final int MAX_NAME_LENGTH = 128;
     private static final int MAX_UNIT_LENGTH = 16;
+
+    private static final Set<String> ALLOWED_UNITS = Set.of(
+            "pH", "mS/cm", "NTU", "mg/L"
+    );
 
     public void validateName(String name) throws ValidationException {
         if (name == null || name.isBlank()) {
@@ -23,6 +29,14 @@ public class ReportValidator {
             throw new ValidationException(
                     "Ошибка: единицы слишком длинные (макс. " + MAX_UNIT_LENGTH + ")");
         }
+
+        // trim убирает случайные пробелы по краям
+        if (!ALLOWED_UNITS.contains(unit.trim())) {
+            throw new ValidationException(
+                    "Ошибка: недопустимые единицы измерения '" + unit + "'. " +
+                            "Разрешены только: pH / mS/cm / NTU / mg/L"
+            );
+        }
     }
 
     public double parseValue(String raw) throws ValidationException {
@@ -38,3 +52,4 @@ public class ReportValidator {
         }
     }
 }
+
